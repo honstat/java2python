@@ -169,6 +169,10 @@ java2python/
 - **后端**: Python 3 标准库（http.server）
 - **API**: OpenAI 兼容格式，支持流式输出
 
+## python学习资料
+这个仓库有系统性的学习资料
+https://github.com/walter201230/Python
+
 ## 📄 许可证
 
 MIT License
