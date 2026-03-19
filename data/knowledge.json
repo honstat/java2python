@@ -1,0 +1,148 @@
+{
+  "categories": [
+    {
+      "id": "basics",
+      "name": "基础知识",
+      "items": [
+        {"id": "variables", "title": "变量声明与赋值", "javaCode": "// Java 变量声明\nint age = 25;\nString name = \"张三\";\ndouble salary = 10000.50;\nboolean isActive = true;"},
+        {"id": "constants", "title": "常量定义", "javaCode": "// Java 常量\npublic static final int MAX_SIZE = 100;\npublic static final String APP_NAME = \"MyApp\";"},
+        {"id": "operators", "title": "运算符使用", "javaCode": "// Java 运算符\nint a = 10, b = 3;\nint sum = a + b;      // 加法\nint diff = a - b;     // 减法\nint product = a * b;  // 乘法\nint quotient = a / b; // 除法\nint remainder = a % b; // 取余"},
+        {"id": "conditionals", "title": "条件判断", "javaCode": "// Java 条件判断\nint score = 85;\nif (score >= 90) {\n    System.out.println(\"优秀\");\n} else if (score >= 60) {\n    System.out.println(\"及格\");\n} else {\n    System.out.println(\"不及格\");\n}"},
+        {"id": "loops", "title": "循环结构", "javaCode": "// Java 循环\nfor (int i = 0; i < 5; i++) {\n    System.out.println(i);\n}\n\nint[] arr = {1, 2, 3};\nfor (int num : arr) {\n    System.out.println(num);\n}"},
+        {"id": "methods", "title": "方法定义", "javaCode": "// Java 方法定义\npublic int add(int a, int b) {\n    return a + b;\n}\n\npublic void greet(String name) {\n    System.out.println(\"Hello, \" + name);\n}"},
+        {"id": "method-overload", "title": "方法重载", "javaCode": "// Java 方法重载\npublic int calculate(int a, int b) {\n    return a + b;\n}\n\npublic double calculate(double a, double b) {\n    return a + b;\n}"},
+        {"id": "type-cast", "title": "类型转换", "javaCode": "// Java 类型转换\nint num = 100;\ndouble d = (double) num;  // 自动转换\ndouble pi = 3.14;\nint intPi = (int) pi;     // 强制转换"},
+        {"id": "string-ops", "title": "字符串操作", "javaCode": "// Java 字符串操作\nString str = \"Hello World\";\nint len = str.length();\nString upper = str.toUpperCase();\nString sub = str.substring(0, 5);\nboolean contains = str.contains(\"World\");"},
+        {"id": "input-output", "title": "输入输出", "javaCode": "// Java 控制台输入输出\nScanner scanner = new Scanner(System.in);\nSystem.out.print(\"请输入名字: \");\nString name = scanner.nextLine();\nSystem.out.println(\"你好, \" + name);"}
+      ]
+    },
+    {
+      "id": "data-structures",
+      "name": "数据结构",
+      "items": [
+        {"id": "array", "title": "数组操作", "javaCode": "// Java 数组\nint[] numbers = new int[5];\nnumbers[0] = 10;\nint[] init = {1, 2, 3, 4, 5};\nint length = init.length;"},
+        {"id": "arraylist", "title": "ArrayList列表", "javaCode": "// Java ArrayList\nArrayList<String> list = new ArrayList<>();\nlist.add(\"苹果\");\nlist.add(\"香蕉\");\nlist.remove(0);\nString item = list.get(0);"},
+        {"id": "hashmap", "title": "HashMap字典", "javaCode": "// Java HashMap\nHashMap<String, Integer> map = new HashMap<>();\nmap.put(\"apple\", 5);\nmap.put(\"banana\", 3);\nint value = map.get(\"apple\");"},
+        {"id": "hashset", "title": "HashSet集合", "javaCode": "// Java HashSet\nHashSet<String> set = new HashSet<>();\nset.add(\"A\");\nset.add(\"B\");\nset.add(\"A\"); // 重复不添加\nboolean exists = set.contains(\"A\");"},
+        {"id": "linkedlist", "title": "LinkedList链表", "javaCode": "// Java LinkedList\nLinkedList<Integer> list = new LinkedList<>();\nlist.addFirst(1);\nlist.addLast(2);\nint first = list.removeFirst();"},
+        {"id": "stack", "title": "Stack栈", "javaCode": "// Java Stack\nStack<Integer> stack = new Stack<>();\nstack.push(1);\nstack.push(2);\nint top = stack.pop();\nint peek = stack.peek();"},
+        {"id": "queue", "title": "Queue队列", "javaCode": "// Java Queue\nQueue<String> queue = new LinkedList<>();\nqueue.offer(\"A\");\nqueue.offer(\"B\");\nString head = queue.poll();"},
+        {"id": "priorityqueue", "title": "优先队列", "javaCode": "// Java PriorityQueue\nPriorityQueue<Integer> pq = new PriorityQueue<>();\npq.offer(5);\npq.offer(1);\npq.offer(3);\nint min = pq.poll(); // 返回1"},
+        {"id": "treemap", "title": "TreeMap有序字典", "javaCode": "// Java TreeMap\nTreeMap<String, Integer> tree = new TreeMap<>();\ntree.put(\"b\", 2);\ntree.put(\"a\", 1);\nString firstKey = tree.firstKey();"},
+        {"id": "arrays-sort", "title": "数组排序", "javaCode": "// Java 数组排序\nint[] arr = {3, 1, 4, 1, 5};\nArrays.sort(arr);\nInteger[] arr2 = {3, 1, 2};\nArrays.sort(arr2, Collections.reverseOrder());"}
+      ]
+    },
+    {
+      "id": "exceptions",
+      "name": "异常处理",
+      "items": [
+        {"id": "try-catch", "title": "try-catch捕获", "javaCode": "// Java 异常捕获\ntry {\n    int result = 10 / 0;\n} catch (ArithmeticException e) {\n    System.out.println(\"除零错误: \" + e.getMessage());\n}"},
+        {"id": "multiple-catch", "title": "多重异常捕获", "javaCode": "// Java 多重捕获\ntry {\n    int[] arr = new int[5];\n    arr[10] = 1;\n} catch (ArrayIndexOutOfBoundsException | NullPointerException e) {\n    System.out.println(\"异常: \" + e.getMessage());\n}"},
+        {"id": "finally-block", "title": "finally块", "javaCode": "// Java finally\nFileReader reader = null;\ntry {\n    reader = new FileReader(\"file.txt\");\n} catch (IOException e) {\n    e.printStackTrace();\n} finally {\n    if (reader != null) reader.close();\n}"},
+        {"id": "throw-exception", "title": "抛出异常", "javaCode": "// Java 抛出异常\npublic void validate(int age) throws IllegalArgumentException {\n    if (age < 0) {\n        throw new IllegalArgumentException(\"年龄不能为负\");\n    }\n}"},
+        {"id": "custom-exception", "title": "自定义异常", "javaCode": "// Java 自定义异常\npublic class MyException extends Exception {\n    public MyException(String message) {\n        super(message);\n    }\n}\n\nthrow new MyException(\"自定义错误\");"},
+        {"id": "try-with-resources", "title": "try-with-resources", "javaCode": "// Java 7+ try-with-resources\ntry (FileReader reader = new FileReader(\"file.txt\")) {\n    int ch = reader.read();\n} catch (IOException e) {\n    e.printStackTrace();\n}"},
+        {"id": "exception-chaining", "title": "异常链", "javaCode": "// Java 异常链\ntry {\n    // 某些操作\n} catch (IOException e) {\n    throw new RuntimeException(\"包装异常\", e);\n}"},
+        {"id": "assert-statement", "title": "断言", "javaCode": "// Java 断言\npublic void process(int value) {\n    assert value > 0 : \"值必须为正数\";\n    // 继续处理\n}"},
+        {"id": "optional-class", "title": "Optional类", "javaCode": "// Java Optional\nOptional<String> opt = Optional.ofNullable(getString());\nString result = opt.orElse(\"默认值\");\nopt.ifPresent(s -> System.out.println(s));"},
+        {"id": "exception-best", "title": "异常最佳实践", "javaCode": "// Java 异常最佳实践\npublic void readFile(String path) {\n    Objects.requireNonNull(path, \"路径不能为空\");\n    try {\n        // 文件操作\n    } catch (IOException e) {\n        logger.error(\"读取文件失败: \" + path, e);\n        throw new BusinessException(\"文件读取失败\", e);\n    }\n}"}
+      ]
+    },
+    {
+      "id": "threads",
+      "name": "多线程",
+      "items": [
+        {"id": "thread-basic", "title": "线程创建", "javaCode": "// Java 创建线程\nclass MyThread extends Thread {\n    public void run() {\n        System.out.println(\"线程运行中\");\n    }\n}\nnew MyThread().start();"},
+        {"id": "runnable", "title": "Runnable接口", "javaCode": "// Java Runnable\nThread thread = new Thread(() -> {\n    System.out.println(\"Lambda线程\");\n});\nthread.start();"},
+        {"id": "thread-pool", "title": "线程池", "javaCode": "// Java 线程池\nExecutorService executor = Executors.newFixedThreadPool(4);\nexecutor.submit(() -> {\n    System.out.println(\"任务执行\");\n});\nexecutor.shutdown();"},
+        {"id": "synchronized", "title": "同步锁", "javaCode": "// Java 同步\npublic synchronized void increment() {\n    count++;\n}\n\nsynchronized(lock) {\n    // 临界区代码\n}"},
+        {"id": "lock-interface", "title": "Lock接口", "javaCode": "// Java Lock\nLock lock = new ReentrantLock();\nlock.lock();\ntry {\n    // 临界区\n} finally {\n    lock.unlock();\n}"},
+        {"id": "countdown-latch", "title": "CountDownLatch", "javaCode": "// Java CountDownLatch\nCountDownLatch latch = new CountDownLatch(3);\nfor (int i = 0; i < 3; i++) {\n    new Thread(() -> {\n        // 工作\n        latch.countDown();\n    }).start();\n}\nlatch.await();"},
+        {"id": "future-task", "title": "Future异步", "javaCode": "// Java Future\nExecutorService executor = Executors.newSingleThreadExecutor();\nFuture<Integer> future = executor.submit(() -> {\n    Thread.sleep(1000);\n    return 42;\n});\nInteger result = future.get();"},
+        {"id": "completable-future", "title": "CompletableFuture", "javaCode": "// Java CompletableFuture\nCompletableFuture<String> future = CompletableFuture.supplyAsync(() -> {\n    return \"结果\";\n});\nfuture.thenAccept(System.out::println);"},
+        {"id": "thread-local", "title": "ThreadLocal", "javaCode": "// Java ThreadLocal\nThreadLocal<String> threadLocal = new ThreadLocal<>();\nthreadLocal.set(\"线程数据\");\nString value = threadLocal.get();\nthreadLocal.remove();"},
+        {"id": "concurrent-map", "title": "并发集合", "javaCode": "// Java 并发集合\nConcurrentHashMap<String, Integer> map = new ConcurrentHashMap<>();\nmap.put(\"key\", 1);\nmap.computeIfAbsent(\"key2\", k -> 2);"}
+      ]
+    },
+    {
+      "id": "files",
+      "name": "文件处理",
+      "items": [
+        {"id": "read-file", "title": "读取文件", "javaCode": "// Java 读取文件\nString content = new String(Files.readAllBytes(Paths.get(\"file.txt\")));\nList<String> lines = Files.readAllLines(Paths.get(\"file.txt\"));"},
+        {"id": "write-file", "title": "写入文件", "javaCode": "// Java 写入文件\nString text = \"Hello World\";\nFiles.write(Paths.get(\"output.txt\"), text.getBytes());\nFiles.write(Paths.get(\"lines.txt\"), Arrays.asList(\"line1\", \"line2\"));"},
+        {"id": "file-stream", "title": "文件流操作", "javaCode": "// Java 文件流\ntry (BufferedReader reader = Files.newBufferedReader(Paths.get(\"in.txt\"));\n     BufferedWriter writer = Files.newBufferedWriter(Paths.get(\"out.txt\"))) {\n    String line;\n    while ((line = reader.readLine()) != null) {\n        writer.write(line);\n    }\n}"},
+        {"id": "file-info", "title": "文件信息", "javaCode": "// Java 文件信息\nPath path = Paths.get(\"file.txt\");\nboolean exists = Files.exists(path);\nlong size = Files.size(path);\nboolean isDir = Files.isDirectory(path);"},
+        {"id": "copy-move", "title": "复制移动文件", "javaCode": "// Java 复制移动\nFiles.copy(Paths.get(\"src.txt\"), Paths.get(\"dest.txt\"), StandardCopyOption.REPLACE_EXISTING);\nFiles.move(Paths.get(\"old.txt\"), Paths.get(\"new.txt\"));"},
+        {"id": "delete-file", "title": "删除文件", "javaCode": "// Java 删除文件\nFiles.delete(Paths.get(\"file.txt\"));\nFiles.deleteIfExists(Paths.get(\"file.txt\"));"},
+        {"id": "create-dir", "title": "创建目录", "javaCode": "// Java 创建目录\nFiles.createDirectory(Paths.get(\"mydir\"));\nFiles.createDirectories(Paths.get(\"a/b/c\"));"},
+        {"id": "list-files", "title": "遍历目录", "javaCode": "// Java 遍历目录\nFiles.list(Paths.get(\".\"))\n      .filter(Files::isRegularFile)\n      .forEach(System.out::println);"},
+        {"id": "walk-files", "title": "递归遍历", "javaCode": "// Java 递归遍历\nFiles.walk(Paths.get(\".\"))\n     .filter(p -> p.toString().endsWith(\".java\"))\n     .forEach(System.out::println);"},
+        {"id": "temp-file", "title": "临时文件", "javaCode": "// Java 临时文件\nPath temp = Files.createTempFile(\"prefix\", \".tmp\");\nPath tempDir = Files.createTempDirectory(\"tempDir\");"}
+      ]
+    },
+    {
+      "id": "web",
+      "name": "Web开发",
+      "items": [
+        {"id": "http-client", "title": "HTTP请求", "javaCode": "// Java HTTP客户端\nHttpClient client = HttpClient.newHttpClient();\nHttpRequest request = HttpRequest.newBuilder()\n    .uri(URI.create(\"https://api.example.com\"))\n    .GET()\n    .build();\nHttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());"},
+        {"id": "http-post", "title": "POST请求", "javaCode": "// Java POST请求\nHttpRequest request = HttpRequest.newBuilder()\n    .uri(URI.create(\"https://api.example.com\"))\n    .header(\"Content-Type\", \"application/json\")\n    .POST(HttpRequest.BodyPublishers.ofString(\"{\\\"key\\\":\\\"value\\\"}\"))\n    .build();"},
+        {"id": "json-parse", "title": "JSON解析", "javaCode": "// Java JSON (使用Jackson)\nObjectMapper mapper = new ObjectMapper();\nMyObject obj = mapper.readValue(jsonString, MyObject.class);\nString json = mapper.writeValueAsString(obj);"},
+        {"id": "url-encode", "title": "URL编码", "javaCode": "// Java URL编码\nString encoded = URLEncoder.encode(\"中文参数\", \"UTF-8\");\nString decoded = URLDecoder.decode(encoded, \"UTF-8\");"},
+        {"id": "rest-template", "title": "RestTemplate", "javaCode": "// Spring RestTemplate\nRestTemplate restTemplate = new RestTemplate();\nString result = restTemplate.getForObject(url, String.class);\nUser user = restTemplate.postForObject(url, request, User.class);"},
+        {"id": "webclient", "title": "WebClient异步", "javaCode": "// Spring WebClient\nWebClient client = WebClient.create();\nMono<String> result = client.get()\n    .uri(\"https://api.example.com\")\n    .retrieve()\n    .bodyToMono(String.class);"},
+        {"id": "servlet-basic", "title": "Servlet基础", "javaCode": "// Java Servlet\n@WebServlet(\"/hello\")\npublic class HelloServlet extends HttpServlet {\n    protected void doGet(HttpServletRequest req, HttpServletResponse resp) {\n        resp.getWriter().write(\"Hello\");\n    }\n}"},
+        {"id": "cookie-session", "title": "Cookie和Session", "javaCode": "// Java Cookie/Session\nCookie[] cookies = request.getCookies();\nHttpSession session = request.getSession();\nsession.setAttribute(\"user\", userObj);"},
+        {"id": "filter-interceptor", "title": "过滤器拦截器", "javaCode": "// Java Filter\n@WebFilter(\"/*\")\npublic class AuthFilter implements Filter {\n    public void doFilter(ServletRequest req, ServletResponse resp, FilterChain chain) {\n        // 前置处理\n        chain.doFilter(req, resp);\n        // 后置处理\n    }\n}"},
+        {"id": "websocket", "title": "WebSocket", "javaCode": "// Java WebSocket\n@ServerEndpoint(\"/ws\")\npublic class WebSocketEndpoint {\n    @OnMessage\n    public void onMessage(String message, Session session) {\n        session.getAsyncRemote().sendText(\"Echo: \" + message);\n    }\n}"}
+      ]
+    },
+    {
+      "id": "config",
+      "name": "配置读写",
+      "items": [
+        {"id": "properties-read", "title": "读取Properties", "javaCode": "// Java Properties\nProperties props = new Properties();\nprops.load(new FileInputStream(\"config.properties\"));\nString value = props.getProperty(\"key\");"},
+        {"id": "properties-write", "title": "写入Properties", "javaCode": "// Java 写入Properties\nProperties props = new Properties();\nprops.setProperty(\"key\", \"value\");\nprops.store(new FileOutputStream(\"config.properties\"), \"注释\");"},
+        {"id": "yaml-parse", "title": "YAML解析", "javaCode": "// Java YAML (SnakeYAML)\nYaml yaml = new Yaml();\nMap<String, Object> data = yaml.load(new FileReader(\"config.yaml\"));\nyaml.dump(data, new FileWriter(\"output.yaml\"));"},
+        {"id": "json-config", "title": "JSON配置", "javaCode": "// Java JSON配置\nObjectMapper mapper = new ObjectMapper();\nConfig config = mapper.readValue(new File(\"config.json\"), Config.class);\nmapper.writeValue(new File(\"config.json\"), config);"},
+        {"id": "env-vars", "title": "环境变量", "javaCode": "// Java 环境变量\nString home = System.getenv(\"HOME\");\nString path = System.getenv(\"PATH\");\nMap<String, String> env = System.getenv();"},
+        {"id": "system-props", "title": "系统属性", "javaCode": "// Java 系统属性\nString version = System.getProperty(\"java.version\");\nString user = System.getProperty(\"user.name\");\nSystem.setProperty(\"app.name\", \"MyApp\");"},
+        {"id": "args-parse", "title": "命令行参数", "javaCode": "// Java 命令行参数\npublic static void main(String[] args) {\n    for (String arg : args) {\n        System.out.println(arg);\n    }\n}"},
+        {"id": "xml-parse", "title": "XML解析", "javaCode": "// Java XML解析\nDocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();\nDocumentBuilder builder = factory.newDocumentBuilder();\nDocument doc = builder.parse(new File(\"config.xml\"));"},
+        {"id": "ini-parse", "title": "INI文件解析", "javaCode": "// Java INI (Apache Commons)\nINIConfiguration ini = new INIConfiguration();\nini.read(new FileReader(\"config.ini\"));\nString value = ini.getString(\"section.key\");"},
+        {"id": "spring-config", "title": "Spring配置", "javaCode": "// Spring Boot配置\n@Value(\"${app.name}\")\nprivate String appName;\n\n@ConfigurationProperties(prefix = \"app\")\npublic class AppConfig {\n    private String name;\n}"}
+      ]
+    },
+    {
+      "id": "database",
+      "name": "数据库操作",
+      "items": [
+        {"id": "jdbc-basic", "title": "JDBC基础", "javaCode": "// Java JDBC\nConnection conn = DriverManager.getConnection(url, user, pass);\nStatement stmt = conn.createStatement();\nResultSet rs = stmt.executeQuery(\"SELECT * FROM users\");"},
+        {"id": "prepared-stmt", "title": "预编译语句", "javaCode": "// Java PreparedStatement\nString sql = \"SELECT * FROM users WHERE id = ?\";\nPreparedStatement pstmt = conn.prepareStatement(sql);\npstmt.setInt(1, 100);\nResultSet rs = pstmt.executeQuery();"},
+        {"id": "transaction", "title": "事务处理", "javaCode": "// Java 事务\ntry {\n    conn.setAutoCommit(false);\n    // 执行SQL\n    conn.commit();\n} catch (Exception e) {\n    conn.rollback();\n}"},
+        {"id": "connection-pool", "title": "连接池", "javaCode": "// Java HikariCP连接池\nHikariConfig config = new HikariConfig();\nconfig.setJdbcUrl(\"jdbc:mysql://localhost/db\");\nconfig.setUsername(\"user\");\nHikariDataSource ds = new HikariDataSource(config);"},
+        {"id": "jpa-basic", "title": "JPA基础", "javaCode": "// JPA Entity\n@Entity\n@Table(name = \"users\")\npublic class User {\n    @Id @GeneratedValue\n    private Long id;\n    private String name;\n}"},
+        {"id": "jpa-repo", "title": "JPA仓库", "javaCode": "// Spring Data JPA\npublic interface UserRepository extends JpaRepository<User, Long> {\n    List<User> findByName(String name);\n    @Query(\"SELECT u FROM User u WHERE u.age > :age\")\n    List<User> findByAgeGreaterThan(@Param(\"age\") int age);\n}"},
+        {"id": "mybatis", "title": "MyBatis", "javaCode": "// MyBatis Mapper\n@Mapper\npublic interface UserMapper {\n    @Select(\"SELECT * FROM users WHERE id = #{id}\")\n    User findById(Long id);\n    \n    @Insert(\"INSERT INTO users(name) VALUES(#{name})\")\n    void insert(User user);\n}"},
+        {"id": "batch-insert", "title": "批量操作", "javaCode": "// Java 批量插入\nPreparedStatement pstmt = conn.prepareStatement(sql);\nfor (User u : users) {\n    pstmt.setString(1, u.getName());\n    pstmt.addBatch();\n}\npstmt.executeBatch();"},
+        {"id": "hibernate-criteria", "title": "Criteria查询", "javaCode": "// JPA Criteria\nCriteriaBuilder cb = em.getCriteriaBuilder();\nCriteriaQuery<User> query = cb.createQuery(User.class);\nRoot<User> root = query.from(User.class);\nquery.where(cb.equal(root.get(\"name\"), \"张三\"));"},
+        {"id": "pagination", "title": "分页查询", "javaCode": "// Spring Data分页\nPageable pageable = PageRequest.of(0, 10, Sort.by(\"id\"));\nPage<User> page = userRepository.findAll(pageable);\nList<User> users = page.getContent();"}
+      ]
+    },
+    {
+      "id": "network",
+      "name": "网络请求",
+      "items": [
+        {"id": "socket-client", "title": "Socket客户端", "javaCode": "// Java Socket客户端\nSocket socket = new Socket(\"localhost\", 8080);\nOutputStream out = socket.getOutputStream();\nInputStream in = socket.getInputStream();"},
+        {"id": "socket-server", "title": "Socket服务端", "javaCode": "// Java ServerSocket\nServerSocket server = new ServerSocket(8080);\nwhile (true) {\n    Socket client = server.accept();\n    new Thread(() -> handleClient(client)).start();\n}"},
+        {"id": "url-conn", "title": "URL连接", "javaCode": "// Java URLConnection\nURL url = new URL(\"https://example.com\");\nHttpURLConnection conn = (HttpURLConnection) url.openConnection();\nconn.setRequestMethod(\"GET\");\nint code = conn.getResponseCode();"},
+        {"id": "inet-address", "title": "IP地址", "javaCode": "// Java InetAddress\nInetAddress local = InetAddress.getLocalHost();\nInetAddress remote = InetAddress.getByName(\"google.com\");\nString ip = remote.getHostAddress();"},
+        {"id": "udp-client", "title": "UDP通信", "javaCode": "// Java UDP\nDatagramSocket socket = new DatagramSocket();\nbyte[] data = \"Hello\".getBytes();\nInetAddress address = InetAddress.getByName(\"localhost\");\nDatagramPacket packet = new DatagramPacket(data, data.length, address, 9090);\nsocket.send(packet);"},
+        {"id": "nio-channel", "title": "NIO Channel", "javaCode": "// Java NIO SocketChannel\nSocketChannel channel = SocketChannel.open(new InetSocketAddress(\"localhost\", 8080));\nByteBuffer buffer = ByteBuffer.allocate(1024);\nchannel.read(buffer);"},
+        {"id": "nio-selector", "title": "NIO Selector", "javaCode": "// Java NIO Selector\nSelector selector = Selector.open();\nServerSocketChannel server = ServerSocketChannel.open();\nserver.bind(new InetSocketAddress(8080));\nserver.configureBlocking(false);\nserver.register(selector, SelectionKey.OP_ACCEPT);"},
+        {"id": "ssl-socket", "title": "SSL/TLS", "javaCode": "// Java SSL Socket\nSSLSocketFactory factory = (SSLSocketFactory) SSLSocketFactory.getDefault();\nSSLSocket socket = (SSLSocket) factory.createSocket(\"localhost\", 443);\nsocket.startHandshake();"},
+        {"id": "proxy", "title": "代理设置", "javaCode": "// Java HTTP代理\nProxy proxy = new Proxy(Proxy.Type.HTTP, new InetSocketAddress(\"proxy.com\", 8080));\nURLConnection conn = url.openConnection(proxy);"},
+        {"id": "async-http", "title": "异步HTTP", "javaCode": "// Java 异步HTTP\nCompletableFuture<HttpResponse<String>> future = HttpClient.newHttpClient()\n    .sendAsync(request, HttpResponse.BodyHandlers.ofString());\nfuture.thenAccept(r -> System.out.println(r.body()));"}
+      ]
+    }
+  ]
+}

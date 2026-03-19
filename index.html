@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java2Python 学习工具</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <h1 class="logo">Java2Python 学习工具</h1>
+            <div class="header-actions">
+                <button id="settingsBtn" class="btn btn-icon" title="API设置">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+                    </svg>
+                </button>
+                <button id="notesBtn" class="btn btn-icon" title="整理笔记">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="main">
+            <!-- 左侧：知识加载区 -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>知识加载区</h2>
+                </div>
+                <div class="knowledge-list" id="knowledgeList">
+                    <!-- 知识分类和子项将由 JS 动态渲染 -->
+                </div>
+            </aside>
+
+            <!-- 中间：答题区 -->
+            <section class="editor-section">
+                <div class="editor-header">
+                    <h2>答题区</h2>
+                    <div class="editor-tips">
+                        <span class="current-topic" id="currentTopic">请选择知识点</span>
+                        <span class="tip-text">💡 可编辑代码或写下疑问后点发送</span>
+                    </div>
+                </div>
+                <div class="editor-container">
+                    <textarea id="javaEditor" class="code-editor" placeholder="// 选择知识点后，Java 代码将显示在这里&#10;// 您可以修改代码后再发送"></textarea>
+                </div>
+                <div class="editor-actions">
+                    <button id="randomBtn" class="btn btn-secondary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        加难度
+                    </button>
+                    <button id="favoriteBtn" class="btn btn-secondary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                        收藏
+                    </button>
+                    <button id="sendBtn" class="btn btn-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                        发送
+                    </button>
+                </div>
+            </section>
+
+            <!-- 右侧：AI 交互区 -->
+            <section class="output-section">
+                <div class="output-header">
+                    <h2>AI 交互区</h2>
+                    <span class="output-status" id="outputStatus"></span>
+                </div>
+                <div class="output-container">
+                    <div id="pythonOutput" class="code-output">
+                        <div class="placeholder">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                <polyline points="4 17 10 11 4 5"></polyline>
+                                <line x1="12" y1="19" x2="20" y2="19"></line>
+                            </svg>
+                            <p>Python 代码和注解将显示在这里</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 设置弹窗 -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>API 设置</h3>
+                <button class="modal-close" id="closeSettings">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="apiEndpoint">API Endpoint</label>
+                    <input type="url" id="apiEndpoint" placeholder="https://api.openai.com 或 http://localhost:9000">
+                    <small class="form-hint">支持完整路径如 /api/chat/completions，遇到 CORS 请用本地代理</small>
+                </div>
+                <div class="form-group">
+                    <label for="apiKey">API Key</label>
+                    <input type="password" id="apiKey" placeholder="sk-...">
+                </div>
+                <div class="form-group">
+                    <label for="modelName">模型名称</label>
+                    <input type="text" id="modelName" placeholder="gpt-4 或 gpt-3.5-turbo">
+                </div>
+                <div class="cors-tip">
+                    <strong>CORS 跨域问题？</strong><br>
+                    1. 运行 <code>python3 proxy.py</code> 启动代理<br>
+                    2. Endpoint 填写 <code>http://localhost:9000</code>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="testConnection" class="btn btn-secondary">测试连接</button>
+                <button id="saveSettings" class="btn btn-primary">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 笔记弹窗 -->
+    <div id="notesModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>整理笔记</h3>
+                <button class="modal-close" id="closeNotes">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="notes-toolbar">
+                    <span id="notesCount">共 0 条笔记</span>
+                    <button id="exportNotesBtn" class="btn btn-primary btn-sm">导出全部笔记</button>
+                </div>
+                <div id="notesList" class="notes-list">
+                    <!-- 收藏的笔记将动态渲染 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div id="toast" class="toast"></div>
+
+    <!-- 加载指示器 -->
+    <div id="loading" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>AI 正在转换中...</p>
+    </div>
+
+    <!-- 新手引导蒙版 -->
+    <div id="guideOverlay" class="guide-overlay">
+        <div class="guide-mask"></div>
+        <div class="guide-highlight" id="guideHighlight"></div>
+        <div class="guide-tooltip" id="guideTooltip">
+            <div class="guide-tooltip-content" id="guideContent"></div>
+            <div class="guide-tooltip-footer">
+                <span class="guide-step" id="guideStep">1/6</span>
+                <div class="guide-buttons">
+                    <button id="guideSkip" class="btn btn-text">跳过</button>
+                    <button id="guideNext" class="btn btn-primary">下一步</button>
+                </div>
+            </div>
+            <div class="guide-tooltip-arrow" id="guideArrow"></div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/knowledge.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
